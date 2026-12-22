@@ -16,7 +16,7 @@ def iou(box, boxes):
     x2 = np.minimum(box[2], boxes[:, 2])
     y2 = np.minimum(box[3], boxes[:, 3])
     inter = np.clip(x2 - x1, 0, None) * np.clip(y2 - y1, 0, None)
-    area = lambda b: np.clip(b[2] - b[0], 0, None) * np.clip(b[3] - b[1], 0, None)
+    area = lambda b: np.clip(b[..., 2] - b[..., 0], 0, None) * np.clip(b[..., 3] - b[..., 1], 0, None)
     union = area(box) + area(boxes) - inter
     return inter / np.maximum(union, 1e-9)
 

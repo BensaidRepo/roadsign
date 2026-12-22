@@ -78,7 +78,7 @@ if __name__ == "__main__":
     assert abs(iou(np.array([0, 0, 4, 4], float), np.array([[1, 1, 2, 2]], float))[0] - 1 / 16) < 1e-6
     assert iou(a, np.array([[0, 0, 0, 0]], float))[0] == 0.0
 
-    boxes = np.array([[0, 0, 2, 2], [2, 0, 4, 2], [10, 10, 12, 12]], float)
+    boxes = np.array([[0, 0, 2, 2], [0, 0, 2, 1.5], [10, 10, 12, 12]], float)
     assert nms(boxes, np.array([0.9, 0.8, 0.7]), 0.45).tolist() == [0, 2]
     boxes2 = np.array([[0, 0, 2, 2], [0, 0, 2, 2]], float)
     assert nms(boxes2, np.array([0.9, 0.8]), 0.45).tolist() == [0]

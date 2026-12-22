@@ -6,8 +6,8 @@ Sorties dans data/splits/ (sur Drive) :
   gtsdb_train.csv, gtsdb_val.csv, gtsdb_test.csv        (image,x1,y1,x2,y2,cls,super)
   gtsdb_{train,val,test}_images.txt                     (toutes les images, meme sans panneau)
   anomalies.txt                                         (rapport d'anomalies)
-  yolo.yaml, yolo_train.txt, yolo_val.txt               (pour Ultralytics)
-  + labels YOLO "00000.txt" ecrits a cote des images GTSDB (train et val seulement)
+  yolo.yaml
+  + data/gtsdb/yolo/images/{train,val}/*.jpg et labels/{train,val}/*.txt (YOLO)
 """
 import pandas as pd
 from PIL import Image
@@ -123,12 +123,7 @@ def gtsdb():
         "val: images/val\n"
         "names:\n  0: prohibitory\n  1: mandatory\n  2: danger\n"
     )
-    (SPLITS / "yolo.yaml").write_text(
-        f"path: {img_dir}\n"
-        f"train: {SPLITS / 'yolo_train.txt'}\n"
-        f"val: {SPLITS / 'yolo_val.txt'}\n"
-        "names:\n  0: prohibitory\n  1: mandatory\n  2: danger\n"
-    )
+    log(f"[YOLO] JPEG + labels : {yolo_dir} | yaml : {SPLITS / 'yolo.yaml'}")
 
 
 if __name__ == "__main__":

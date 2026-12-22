@@ -102,17 +102,27 @@ def gtsdb():
         log(f"[GTSDB] {name} : {len(imgs)} images, {len(sub)} boites, "
             f"super-classes {sub.super.value_counts().sort_index().to_dict()}")
 
-    # labels YOLO (classes 0,1,2 = super-1), ecrits a cote des images, pour train et val
+    # --- YOLO : Ultralytics n'accepte pas les .ppm -> JPEG (q=95) + labels .txt ---
+    yolo_dir = GTSDB / "yolo"
     for name in ("train", "val"):
+        (yolo_dir / "images" / name).mkdir(parents=True, exist_ok=True)
+        (yolo_dir / "labels" / name).mkdir(parents=True, exist_ok=True)
         for img in sets[name]:
+            Image.open(img_dir / img).convert("RGB").save(
+                yolo_dir / "images" / name / img.replace(".ppm", ".jpg"), quality=95)
             lines = []
             for _, r in df[df["image"] == img].iterrows():
                 lines.append(f"{int(r.super) - 1} "
                              f"{((r.x1 + r.x2) / 2) / W:.6f} {((r.y1 + r.y2) / 2) / H:.6f} "
                              f"{(r.x2 - r.x1) / W:.6f} {(r.y2 - r.y1) / H:.6f}")
-            (img_dir / (img.replace(".ppm", ".txt"))).write_text("\n".join(lines))
-        (SPLITS / f"yolo_{name}.txt").write_text("\n".join(str(img_dir / i) for i in sorted(sets[name])))
+            (yolo_dir / "labels" / name / img.replace(".ppm", ".txt")).write_text("\n".join(lines))
 
+    (SPLITS / "yolo.yaml").write_text(
+        f"path: {yolo_dir}\n"
+        "train: images/train\n"
+        "val: images/val\n"
+        "names:\n  0: prohibitory\n  1: mandatory\n  2: danger\n"
+    )
     (SPLITS / "yolo.yaml").write_text(
         f"path: {img_dir}\n"
         f"train: {SPLITS / 'yolo_train.txt'}\n"

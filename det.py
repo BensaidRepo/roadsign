@@ -30,19 +30,20 @@ def train_yolo():
     from ultralytics import YOLO
     model = YOLO("yolov8n.pt")
     model.train(data=str(SPLITS / "yolo.yaml"), epochs=YOLO_EPOCHS, imgsz=DET_IMG,
-                batch=YOLO_BATCH, seed=SEED, workers=2, project=str(WEIGHTS),
+                batch=YOLO_BATCH, seed=SEED, workers=2, cache=True, project=str(WEIGHTS),
                 name="yolo_run", exist_ok=True, plots=False, verbose=False)
     shutil.copy(WEIGHTS / "yolo_run" / "weights" / "best.pt", WEIGHTS / "yolo.pt")
     print("YOLO ->", WEIGHTS / "yolo.pt")
 
 
 def predict_yolo(images):
+    import cv2
     from ultralytics import YOLO
     model = YOLO(str(WEIGHTS / "yolo.pt"))
     raw = []
     for img in images:
-        r = model.predict(str(IMG_DIR / img), conf=0.05, iou=1.0,
-                          imgsz=DET_IMG, verbose=False)[0]
+        im = cv2.imread(str(IMG_DIR / img))          # BGR, 1360x800
+        r = model.predict(im, conf=0.05, iou=1.0, imgsz=DET_IMG, verbose=False)[0]
         raw.append({"boxes": r.boxes.xyxy.cpu(), "scores": r.boxes.conf.cpu(),
                     "labels": r.boxes.cls.cpu().long() + 1})   # classes 0,1,2 -> 1,2,3
     return raw

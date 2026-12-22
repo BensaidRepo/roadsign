@@ -28,10 +28,12 @@ BATCH = 128
 EPOCHS = 20
 # (nom, modele, optimiseur, lr, dropout, weight_decay) : un seul facteur change entre 2 runs
 RUNS = [
-    ("scratch_adam", "scratch",    "adam", 1e-3, 0.0, 1e-4),
-    ("scratch_sgd",  "scratch",    "sgd",  1e-2, 0.0, 1e-4),
-    ("scratch_reg",  "scratch",    "adam", 1e-3, 0.4, 1e-3),
-    ("pretrained",   "pretrained", "adam", 1e-4, 0.0, 1e-4),
+    # (nom, modele, optimiseur, lr, dropout, weight_decay)
+    ("scratch_adam", "scratch",    "adam", 1e-3, 0.0, 1e-4),   # reference
+    ("scratch_sgd",  "scratch",    "sgd",  1e-2, 0.0, 1e-4),   # facteur: optimiseur (lr adapte a SGD)
+    ("scratch_lr",   "scratch",    "adam", 1e-4, 0.0, 1e-4),   # facteur: lr / 10
+    ("scratch_reg",  "scratch",    "adam", 1e-3, 0.4, 1e-3),   # facteur: regularisation (dropout + weight decay)
+    ("pretrained",   "pretrained", "adam", 1e-4, 0.0, 1e-4),   # ResNet-18 ImageNet
 ]
 
 # --- detection ---

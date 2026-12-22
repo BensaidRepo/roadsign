@@ -1,0 +1,11 @@
+# données extraites (lourdes) : jamais dans git
+data/gtsrb/
+data/gtsdb/
+data/*.zip
+data/gt.txt
+
+# poids de modèles
+*.pt
+
+# Python
+__pycache__/

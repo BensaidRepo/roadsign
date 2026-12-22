@@ -1,0 +1,4 @@
+```python
+%cd /content/roadsign
+!pip freeze | grep -iE "^(torch|torchvision|ultralytics|torchmetrics|scikit-learn|scikit-image|pandas|numpy|opencv-python|gradio)==" > requirements.txt
+!cat requirements.txt
